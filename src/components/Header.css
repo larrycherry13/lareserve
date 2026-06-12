@@ -1,0 +1,185 @@
+/* ============================================================
+   HEADER — Navigation principale
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 0;
+  transition: padding var(--transition-douce),
+              background-color var(--transition-douce),
+              box-shadow var(--transition-douce),
+              backdrop-filter var(--transition-douce);
+}
+
+/* État scrollé : fond semi-transparent avec flou */
+.header--scrolled {
+  padding: 0.75rem 0;
+  background-color: rgba(245, 238, 227, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(42, 31, 24, 0.1);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Logo */
+.header__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header__logo-img {
+  height: 54px;
+  width: auto;
+  border-radius: 6px;
+  transition: transform var(--transition-rapide), box-shadow var(--transition-rapide);
+}
+
+.header__logo:hover .header__logo-img {
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(42, 31, 24, 0.18);
+}
+
+/* Header scrollé : réduire légèrement le logo */
+.header--scrolled .header__logo-img {
+  height: 44px;
+}
+
+/* Styles legacy — conservés si besoin */
+.header__logo-texte {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.header__logo-nom {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--brun-fonce);
+  letter-spacing: 0.01em;
+}
+
+.header__logo-sous {
+  font-family: var(--font-script);
+  font-size: 0.85rem;
+  color: var(--or);
+  font-weight: 400;
+}
+
+/* Navigation desktop */
+.header__nav {
+  display: flex;
+  align-items: center;
+}
+
+.header__nav-liste {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header__nav-lien {
+  font-family: var(--font-corps);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--brun-text);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-rapide), background-color var(--transition-rapide);
+  letter-spacing: 0.02em;
+}
+
+.header__nav-lien:hover {
+  color: var(--brun-bois);
+  background-color: rgba(107, 66, 38, 0.08);
+}
+
+/* Burger menu mobile */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  padding: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header__burger span {
+  display: block;
+  height: 2px;
+  background: var(--brun-fonce);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s, width 0.25s;
+  transform-origin: center;
+}
+
+.header__burger--ouvert span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__burger--ouvert span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.header__burger--ouvert span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menu mobile déroulant */
+.header__menu-mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--creme);
+  border-bottom: 2px solid var(--brun-bois);
+  box-shadow: 0 8px 32px rgba(42, 31, 24, 0.15);
+  padding: 1rem 0;
+}
+
+.header__menu-mobile ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.header__menu-mobile a {
+  display: block;
+  font-family: var(--font-corps);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--brun-text);
+  padding: 0.85rem var(--container-padding);
+  border-bottom: 1px solid rgba(107, 66, 38, 0.1);
+  transition: background-color var(--transition-rapide), color var(--transition-rapide);
+}
+
+.header__menu-mobile a:hover {
+  background-color: rgba(107, 66, 38, 0.06);
+  color: var(--brun-bois);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__burger {
+    display: flex;
+  }
+}

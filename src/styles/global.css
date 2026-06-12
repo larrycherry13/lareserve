@@ -1,0 +1,224 @@
+/* ============================================================
+   VARIABLES CSS — Palette et typographie de La Réserve
+   ============================================================ */
+:root {
+  /* Couleurs principales */
+  --creme: #F5EEE3;
+  --creme-fonce: #EDE3D0;
+  --creme-pale: #FAF5EE;
+  --brun-bois: #6B4226;
+  --brun-fonce: #3E2B1F;
+  --brun-text: #2A1F18;
+  --brun-moyen: #8B5E3C;
+  --olive: #5C6B47;
+  --olive-clair: #7A8C60;
+  --or: #C9A227;
+  --or-clair: #E8C84A;
+  --bordeaux: #7A2E2E;
+  --bordeaux-clair: #A04040;
+
+  /* Typographie */
+  --font-titre: 'Fraunces', Georgia, serif;
+  --font-script: 'Caveat', cursive;
+  --font-corps: 'Work Sans', system-ui, sans-serif;
+
+  /* Espacements */
+  --section-padding: clamp(4rem, 8vw, 8rem);
+  --container-max: 1280px;
+  --container-padding: clamp(1rem, 4vw, 3rem);
+
+  /* Ombres */
+  --ombre-douce: 0 4px 24px rgba(42, 31, 24, 0.08);
+  --ombre-forte: 0 8px 40px rgba(42, 31, 24, 0.18);
+  --ombre-fromage: 0 12px 40px rgba(42, 31, 24, 0.22);
+
+  /* Transitions */
+  --transition-douce: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-rapide: 0.18s ease;
+
+  /* Rayon de bordure */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-corps);
+  background-color: var(--creme);
+  color: var(--brun-text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-corps);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ============================================================
+   PRÉFÉRENCES D'ACCESSIBILITÉ — Désactive les animations
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   UTILITAIRES GÉNÉRAUX
+   ============================================================ */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.section-titre {
+  font-family: var(--font-titre);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--brun-fonce);
+  line-height: 1.1;
+}
+
+.section-sous-titre {
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--or);
+  margin-top: 0.5rem;
+}
+
+.section-intro {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--brun-moyen);
+  max-width: 680px;
+  line-height: 1.8;
+}
+
+/* Bouton principal — effet "tampon encreur" au clic */
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--brun-bois);
+  color: var(--creme);
+  font-family: var(--font-corps);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--brun-bois);
+  transition: background-color var(--transition-douce),
+              color var(--transition-douce),
+              transform var(--transition-rapide),
+              box-shadow var(--transition-rapide);
+}
+
+.btn-principal:hover {
+  background-color: var(--brun-fonce);
+  border-color: var(--brun-fonce);
+  box-shadow: var(--ombre-douce);
+}
+
+.btn-principal:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.btn-secondaire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--brun-bois);
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--brun-bois);
+  transition: background-color var(--transition-douce), color var(--transition-douce);
+}
+
+.btn-secondaire:hover {
+  background-color: var(--brun-bois);
+  color: var(--creme);
+}
+
+/* Séparateur décoratif */
+.separateur {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.separateur::before,
+.separateur::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--brun-bois), transparent);
+  opacity: 0.3;
+}
+
+.separateur-icone {
+  color: var(--or);
+  font-size: 1.2rem;
+}
+
+/* ============================================================
+   SCROLLBAR PERSONNALISÉE
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--creme-fonce);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brun-bois);
+  border-radius: 4px;
+}
+
+/* ============================================================
+   SÉLECTION DE TEXTE
+   ============================================================ */
+::selection {
+  background: var(--or);
+  color: var(--brun-fonce);
+}

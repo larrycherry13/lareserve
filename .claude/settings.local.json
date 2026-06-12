@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:lareserveepiceriefine.com)",
+      "WebFetch(domain:www.facebook.com)",
+      "WebFetch(domain:source.unsplash.com)",
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:images.unsplash.com)"
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+/* ============================================================
+   INFOS PRATIQUES — Footer enrichi
+   ============================================================ */
+.infos {
+  padding: var(--section-padding) 0 0;
+  background-color: var(--brun-fonce);
+  position: relative;
+  overflow: hidden;
+}
+
+.infos .section-titre {
+  color: var(--creme);
+}
+
+/* Grille de blocs */
+.infos__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+/* Bloc individuel */
+.infos__bloc {
+  background: rgba(245, 238, 227, 0.06);
+  border: 1px solid rgba(245, 238, 227, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* En-tête de bloc */
+.infos__bloc-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--or);
+}
+
+.infos__bloc-titre h3 {
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--creme);
+}
+
+/* Adresse */
+.infos__adresse {
+  font-style: normal;
+  color: rgba(245, 238, 227, 0.8);
+  line-height: 1.7;
+}
+
+.infos__quartier {
+  color: var(--or);
+  font-family: var(--font-script);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* Téléphone */
+.infos__tel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--creme);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(245, 238, 227, 0.1);
+  transition: color var(--transition-rapide);
+}
+
+.infos__tel:hover {
+  color: var(--or);
+}
+
+/* Facebook */
+.infos__facebook {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(245, 238, 227, 0.75);
+  font-size: 0.92rem;
+  transition: color var(--transition-rapide);
+}
+
+.infos__facebook:hover {
+  color: #6B9FE4;
+}
+
+/* À emporter */
+.infos__emporter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--or);
+  font-family: var(--font-corps);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* Tableau des horaires */
+.infos__horaires {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infos__horaires tr {
+  border-bottom: 1px solid rgba(245, 238, 227, 0.08);
+}
+
+.infos__horaires tr:last-child {
+  border-bottom: none;
+}
+
+.infos__jour {
+  font-family: var(--font-corps);
+  font-weight: 500;
+  color: rgba(245, 238, 227, 0.9);
+  padding: 0.5rem 0;
+  text-align: left;
+  width: 50%;
+  font-size: 0.9rem;
+}
+
+.infos__heures {
+  color: rgba(245, 238, 227, 0.7);
+  text-align: right;
+  font-size: 0.9rem;
+  font-family: var(--font-corps);
+}
+
+.infos__horaire--ferme .infos__jour,
+.infos__horaire--ferme .infos__heures {
+  color: rgba(245, 238, 227, 0.35);
+  font-style: italic;
+}
+
+/* Carte placeholder */
+.infos__carte-placeholder {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 3px solid rgba(201, 162, 39, 0.3);
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.1);
+}
+
+.infos__carte-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.infos__carte-texte {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(62, 43, 31, 0.85);
+  color: var(--creme);
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  backdrop-filter: blur(4px);
+}
+
+/* Rideau décoratif */
+.rideau {
+  position: relative;
+  margin-top: 1rem;
+  height: 80px;
+  overflow: hidden;
+}
+
+.rideau__svg {
+  width: 100%;
+  height: 80px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .infos__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .infos__bloc--carte {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .infos__grille {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .infos__bloc--carte {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,174 @@
+/* ============================================================
+   TARTINADES MAISON — Section avec animation couteau
+   ============================================================ */
+.tartinades {
+  padding: var(--section-padding) 0;
+  background-color: var(--creme-fonce);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fond texturé léger */
+.tartinades::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(107, 66, 38, 0.02) 40px,
+      rgba(107, 66, 38, 0.02) 41px
+    );
+  pointer-events: none;
+}
+
+/* Layout intro : texte + photo */
+.tartinades__intro-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.tartinades__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Photo confiture */
+.tartinades__photo-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ombre-forte);
+  aspect-ratio: 4/3;
+}
+
+.tartinades__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.tartinades__photo-wrapper:hover .tartinades__photo {
+  transform: scale(1.04);
+}
+
+@media (max-width: 900px) {
+  .tartinades__intro-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Grille des tartinades */
+.tartinades__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Carte individuelle */
+.tartinade__carte {
+  background: var(--creme-pale);
+  border: 1.5px solid rgba(107, 66, 38, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem 1.5rem;
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--transition-douce), box-shadow var(--transition-douce), border-color var(--transition-douce);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tartinade__carte:hover,
+.tartinade__carte--active {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-forte);
+  border-color: rgba(201, 162, 39, 0.3);
+}
+
+.tartinade__carte:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+/* Zone d'animation */
+.tartinade__animation {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tartinade__pain {
+  width: 100%;
+  height: 140px;
+  filter: drop-shadow(0 6px 16px rgba(42, 31, 24, 0.2));
+}
+
+/* Couteau */
+.tartinade__couteau-wrapper {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  z-index: 2;
+}
+
+.tartinade__couteau {
+  width: 30px;
+  height: 140px;
+  filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.3));
+}
+
+/* Infos produit */
+.tartinade__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tartinade__swatch {
+  width: 36px;
+  height: 8px;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+}
+
+.tartinade__nom {
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--brun-fonce);
+  line-height: 1.2;
+}
+
+.tartinade__desc {
+  font-family: var(--font-corps);
+  font-size: 0.88rem;
+  color: var(--brun-moyen);
+  line-height: 1.65;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tartinades__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tartinades__grille {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}

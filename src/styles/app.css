@@ -1,0 +1,77 @@
+/* ============================================================
+   APP — Styles globaux de l'application
+   ============================================================ */
+
+/* Écran de chargement */
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--brun-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chargement__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--creme);
+  font-family: var(--font-titre);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+/* Layout principal */
+.app {
+  min-height: 100svh;
+}
+
+/* Assurer que les sections s'enchainent sans cassure */
+main > * + * {
+  position: relative;
+}
+
+/* Footer bas — minimaliste */
+.footer-bas {
+  background-color: var(--brun-fonce);
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(245, 238, 227, 0.08);
+}
+
+.footer-bas__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-corps);
+  font-size: 0.82rem;
+  color: rgba(245, 238, 227, 0.4);
+}
+
+.footer-bas__inner a {
+  color: rgba(245, 238, 227, 0.55);
+  transition: color var(--transition-rapide);
+}
+
+.footer-bas__inner a:hover {
+  color: var(--or);
+}
+
+.footer-bas__mentions {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .footer-bas__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bas__mentions {
+    text-align: center;
+  }
+}

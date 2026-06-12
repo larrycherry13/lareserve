@@ -1,0 +1,211 @@
+/* ============================================================
+   FROMAGES — Planche interactive
+   ============================================================ */
+.fromages {
+  padding: var(--section-padding) 0;
+  background-color: var(--creme-fonce);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Texture de fond subtile */
+.fromages::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201, 162, 39, 0.06) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(107, 66, 38, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Photo bannière */
+.fromages__photo-banniere {
+  position: relative;
+  height: clamp(260px, 35vw, 480px);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.fromages__photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.fromages__photo-banniere:hover .fromages__photo-img {
+  transform: scale(1.03);
+}
+
+.fromages__photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(62, 43, 31, 0.1) 0%,
+    rgba(62, 43, 31, 0.55) 100%
+  );
+}
+
+.fromages__photo-texte {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--creme);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.fromages__header {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+  max-width: 700px;
+}
+
+.fromages__intro {
+  margin-top: 1.5rem;
+}
+
+/* Planche de fromages */
+.fromages__planche {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 3rem 2rem 5rem;
+  flex-wrap: wrap;
+}
+
+/* La planche en bois elle-même */
+.fromages__planche-bois {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(95%, 900px);
+  height: 60px;
+  background: linear-gradient(to bottom, #8B5E3C, #6B4226 40%, #5C3D1E);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 8px 30px rgba(42, 31, 24, 0.3), inset 0 2px 4px rgba(255,255,255,0.1);
+}
+
+/* Grain du bois */
+.fromages__planche-bois::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 30px,
+    rgba(42, 31, 24, 0.08) 30px,
+    rgba(42, 31, 24, 0.08) 31px
+  );
+  border-radius: inherit;
+}
+
+/* Fromage individuel */
+.fromage__item {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.fromage__item:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.fromage__forme {
+  width: clamp(80px, 12vw, 150px);
+  filter: drop-shadow(0 4px 12px rgba(42, 31, 24, 0.2));
+  transition: filter var(--transition-douce);
+}
+
+.fromage__item--actif .fromage__forme {
+  filter: drop-shadow(0 12px 30px rgba(42, 31, 24, 0.35));
+}
+
+/* Étiquette manuscrite */
+.fromage__etiquette {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FAF5E4;
+  border: 1.5px solid rgba(107, 66, 38, 0.3);
+  border-radius: 4px 4px 4px 12px;
+  padding: 0.75rem 1rem;
+  min-width: 160px;
+  max-width: 200px;
+  text-align: center;
+  box-shadow: 2px 3px 12px rgba(42, 31, 24, 0.2), 0 0 0 1px rgba(201, 162, 39, 0.1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Épingle en haut de l'étiquette */
+.fromage__etiquette-pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: var(--brun-bois);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.fromage__etiquette-nom {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--brun-fonce);
+  margin-bottom: 0.35rem;
+  line-height: 1.2;
+}
+
+.fromage__etiquette-desc {
+  font-family: var(--font-corps);
+  font-size: 0.78rem;
+  color: var(--brun-moyen);
+  line-height: 1.5;
+}
+
+/* Mention en bas */
+.fromages__mention {
+  text-align: center;
+  margin-top: 3rem;
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  color: var(--brun-bois);
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fromages__planche {
+    gap: 1rem;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .fromage__forme {
+    width: clamp(60px, 18vw, 100px);
+  }
+
+  .fromage__etiquette {
+    min-width: 130px;
+    font-size: 0.85rem;
+  }
+}

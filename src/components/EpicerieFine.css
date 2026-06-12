@@ -1,0 +1,271 @@
+/* ============================================================
+   ÉPICERIE FINE — Étagère défilante
+   ============================================================ */
+.epicerie {
+  padding: var(--section-padding) 0;
+  background-color: var(--brun-fonce);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Motif de fond */
+.epicerie::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Layout intro : texte + photo côte à côte */
+.epicerie__intro-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.epicerie__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Photo huile d'olive */
+.epicerie__photo-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ombre-forte);
+  aspect-ratio: 3/4;
+  max-height: 420px;
+}
+
+.epicerie__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.epicerie__photo-wrapper:hover .epicerie__photo {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .epicerie__intro-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .epicerie__photo-wrapper {
+    max-height: 300px;
+    aspect-ratio: 16/9;
+  }
+}
+
+.epicerie__header .section-titre {
+  color: var(--creme);
+}
+
+.epicerie__header .section-intro {
+  color: rgba(245, 238, 227, 0.75);
+}
+
+/* Wrapper du carrousel */
+.epicerie__carrousel-wrapper {
+  position: relative;
+  padding: 2rem 0 3.5rem;
+}
+
+/* Étagère en bois — fond décoratif */
+.epicerie__etagere-fond {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55px;
+  background: linear-gradient(to bottom, #7A5030, #5C3A1E);
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.4);
+}
+
+.epicerie__etagere-fond::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(to bottom, #9A6840, #7A5030);
+}
+
+/* Carrousel */
+.epicerie__carrousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1rem 3rem 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.epicerie__carrousel::-webkit-scrollbar {
+  display: none;
+}
+
+.epicerie__carrousel:active {
+  cursor: grabbing;
+}
+
+/* Carte produit */
+.produit__carte {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--transition-douce);
+}
+
+.produit__carte:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+/* Illustration */
+.produit__illustration-wrapper {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.produit__illustration {
+  width: auto;
+  height: 130px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+  transition: filter var(--transition-douce);
+}
+
+.produit__carte:hover .produit__illustration {
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,0.5));
+}
+
+/* Ombre de l'objet */
+.produit__ombre {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(6px);
+}
+
+/* Étiquette sous le produit */
+.produit__etiquette {
+  background: var(--creme-pale);
+  border: 1.5px solid rgba(107, 66, 38, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.produit__etiquette-couleur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  opacity: 0.8;
+}
+
+.produit__nom {
+  font-family: var(--font-script);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brun-fonce);
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+
+.produit__desc {
+  font-family: var(--font-corps);
+  font-size: 0.75rem;
+  color: var(--brun-moyen);
+  line-height: 1.5;
+}
+
+/* Boutons de navigation */
+.epicerie__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  background: var(--or);
+  color: var(--brun-fonce);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: background-color var(--transition-rapide), transform var(--transition-rapide);
+}
+
+.epicerie__nav:hover {
+  background-color: var(--or-clair);
+  transform: translateY(-70%) scale(1.1);
+}
+
+.epicerie__nav--gauche {
+  left: 0.5rem;
+}
+
+.epicerie__nav--droite {
+  right: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .epicerie__carrousel {
+    padding: 1rem 1.5rem 2rem;
+    gap: 1rem;
+  }
+
+  .produit__carte {
+    flex: 0 0 160px;
+  }
+
+  .produit__illustration {
+    height: 100px;
+  }
+
+  .epicerie__nav {
+    display: none;
+  }
+}
